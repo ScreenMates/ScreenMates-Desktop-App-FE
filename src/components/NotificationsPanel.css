@@ -1,0 +1,151 @@
+.notif-container {
+  padding: 20px;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.notif-header {
+  margin-bottom: 24px;
+}
+
+.notif-header h2 {
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.notif-section {
+  margin-bottom: 24px;
+}
+
+.notif-section-title {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 12px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border);
+}
+
+.notif-empty {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  padding: 16px 0;
+}
+
+.notif-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.notif-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--bg-surface);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  transition: var(--transition);
+}
+
+.notif-item:hover {
+  border-color: var(--border-light);
+}
+
+.notif-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--bg-elevated);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  font-size: 1rem;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.notif-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.notif-info p {
+  font-size: 0.9rem;
+  margin-bottom: 2px;
+}
+
+.notif-sub {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.notif-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.notif-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: var(--transition);
+}
+
+.notif-btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.notif-btn.approve {
+  background: rgba(81, 207, 102, 0.15);
+  color: var(--success);
+}
+.notif-btn.approve:hover {
+  background: rgba(81, 207, 102, 0.3);
+}
+
+.notif-btn.reject {
+  background: rgba(255, 107, 107, 0.15);
+  color: var(--error);
+}
+.notif-btn.reject:hover {
+  background: rgba(255, 107, 107, 0.3);
+}
+
+.status-pill {
+  padding: 4px 12px;
+  border-radius: var(--radius-full);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-transform: capitalize;
+  flex-shrink: 0;
+}
+
+.status-pill.pending {
+  background: rgba(255, 212, 59, 0.15);
+  color: var(--warning);
+}
+
+.status-pill.approved {
+  background: rgba(81, 207, 102, 0.15);
+  color: var(--success);
+}
+
+.status-pill.rejected {
+  background: rgba(255, 107, 107, 0.15);
+  color: var(--error);
+}
