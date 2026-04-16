@@ -251,18 +251,18 @@ const RoomContent = () => {
 
     const handleIncomingData = (data, senderId) => {
         if (data.type === 'error') {
-            alert(data.payload);
-            window.location.href = '#/dashboard';
+            addNotification(data.payload || 'Room error');
+            navigate('/dashboard');
             return;
         }
         if (data.type === 'kick') {
-            alert("You have been kicked by the host.");
-            window.location.href = '#/dashboard';
+            addNotification('You have been kicked by the host.');
+            navigate('/dashboard');
             return;
         }
         if (data.type === 'end-session') {
-            alert(t('room.session_ended'));
-            window.location.href = '#/dashboard';
+            addNotification(t('room.session_ended'));
+            navigate('/dashboard');
             return;
         }
 
@@ -430,7 +430,7 @@ const RoomContent = () => {
 
         if (!navigator.mediaDevices || !navigator.mediaDevices.getDisplayMedia) {
             console.error("getDisplayMedia not supported", navigator.mediaDevices);
-            alert("Screen sharing is not supported in this browser/context.");
+            addNotification('Screen sharing is not supported in this browser/context.');
             return;
         }
 

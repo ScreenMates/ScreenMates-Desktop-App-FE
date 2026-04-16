@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import './ExtensionLanding.css';
 
 const ExtensionLanding = () => {
     const [roomId, setRoomId] = useState('');
@@ -13,25 +14,8 @@ const ExtensionLanding = () => {
     };
 
     return (
-        <div style={{
-            height: '100vh',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            justifyContent: 'center',
-            background: '#0a0a0a',
-            color: '#fff',
-            fontFamily: "'Inter', sans-serif",
-            padding: '20px',
-            boxSizing: 'border-box'
-        }}>
-            <div style={{
-                background: 'linear-gradient(135deg, #ff6b6b, #ff8e53)',
-                padding: '15px',
-                borderRadius: '50%',
-                marginBottom: '20px',
-                boxShadow: '0 4px 20px rgba(255, 107, 107, 0.4)'
-            }}>
+        <div className="extension-landing">
+            <div className="extension-badge">
                 <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                     <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
                     <line x1="8" y1="21" x2="16" y2="21"></line>
@@ -39,51 +23,29 @@ const ExtensionLanding = () => {
                 </svg>
             </div>
 
-            <h2 style={{ margin: '0 0 10px 0', fontSize: '1.5rem', fontWeight: '700' }}>LetsWatch Stream</h2>
-            <p style={{ margin: '0 0 30px 0', color: '#888', textAlign: 'center', fontSize: '0.9rem' }}>
+            <h2 className="extension-title">LetsWatch Stream</h2>
+            <p className="extension-subtitle">
                 Enter the Room ID from the app to start streaming this tab.
             </p>
 
-            <form onSubmit={handleStartStream} style={{ width: '100%', maxWidth: '300px' }}>
+            <form onSubmit={handleStartStream} className="extension-form">
                 <input
                     type="text"
                     placeholder="Enter Room ID"
                     value={roomId}
                     onChange={(e) => setRoomId(e.target.value)}
-                    style={{
-                        width: '100%',
-                        padding: '15px',
-                        borderRadius: '12px',
-                        border: '1px solid #333',
-                        background: '#1a1a1a',
-                        color: '#fff',
-                        fontSize: '1rem',
-                        marginBottom: '15px',
-                        outline: 'none',
-                        boxSizing: 'border-box'
-                    }}
+                    className="extension-input"
                 />
                 <button
                     type="submit"
-                    style={{
-                        width: '100%',
-                        padding: '15px',
-                        borderRadius: '12px',
-                        border: 'none',
-                        background: roomId.trim() ? 'linear-gradient(135deg, #ff6b6b, #ff8e53)' : '#333',
-                        color: roomId.trim() ? '#fff' : '#666',
-                        fontSize: '1rem',
-                        fontWeight: 'bold',
-                        cursor: roomId.trim() ? 'pointer' : 'not-allowed',
-                        transition: 'all 0.3s'
-                    }}
+                    className="extension-submit"
                     disabled={!roomId.trim()}
                 >
                     Start Streaming
                 </button>
             </form>
 
-            <div style={{ marginTop: 'auto', paddingTop: '20px', fontSize: '0.8rem', color: '#444' }}>
+            <div className="extension-version">
                 v1.4.0 • Chrome Extension
             </div>
         </div>

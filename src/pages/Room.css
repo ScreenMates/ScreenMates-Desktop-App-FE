@@ -10,7 +10,7 @@
 }
 
 /* Main Video Area */
-.main-area {
+.main-content {
     display: flex;
     flex-direction: column;
     padding: 20px;
@@ -167,7 +167,7 @@
         height: 100vh;
     }
 
-    .main-area {
+    .main-content {
         height: auto;
         min-height: 250px;
         /* Video area height */

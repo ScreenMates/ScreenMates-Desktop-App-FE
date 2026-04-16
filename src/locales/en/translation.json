@@ -92,6 +92,11 @@
     },
     "dashboard": {
         "welcome": "Welcome back,",
+        "nav_browse": "Browse",
+        "nav_create": "Create",
+        "nav_activity": "Activity",
+        "nav_dm": "DM",
+        "nav_profile": "Profile",
         "create_room": "Create Room",
         "create_room_desc": "Host a movie night. Configure your room.",
         "join_room": "Join Room",

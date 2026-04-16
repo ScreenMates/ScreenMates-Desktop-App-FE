@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useEffect, useState, useRef } from 'react';
 import { io } from 'socket.io-client';
+import { getDefaultServerUrl } from './serverUrl';
 
 const SocketContext = createContext(null);
 
@@ -13,7 +14,7 @@ export const SocketProvider = ({ children }) => {
 
   useEffect(() => {
     const token = localStorage.getItem('letswatch_token');
-    const serverUrl = localStorage.getItem('letswatch_server_url') || 'http://localhost:3000';
+    const serverUrl = localStorage.getItem('letswatch_server_url') || getDefaultServerUrl();
     
     if (!token) return;
 
@@ -65,7 +66,7 @@ export const SocketProvider = ({ children }) => {
       socketRef.current.close();
     }
     const token = localStorage.getItem('letswatch_token');
-    const serverUrl = localStorage.getItem('letswatch_server_url') || 'http://localhost:3000';
+    const serverUrl = localStorage.getItem('letswatch_server_url') || getDefaultServerUrl();
     if (!token) return;
 
     const newSocket = io(serverUrl, {

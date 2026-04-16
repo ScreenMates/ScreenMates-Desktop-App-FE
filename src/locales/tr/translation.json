@@ -64,6 +64,11 @@
     },
     "dashboard": {
         "welcome": "Tekrar hoşgeldin,",
+        "nav_browse": "Keşfet",
+        "nav_create": "Oluştur",
+        "nav_activity": "Aktivite",
+        "nav_dm": "Mesaj",
+        "nav_profile": "Profil",
         "create_room": "Oda Oluştur",
         "create_room_desc": "Film gecesi düzenle. Odanı ayarla.",
         "join_room": "Odaya Katıl",

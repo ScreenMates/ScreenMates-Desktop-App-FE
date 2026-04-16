@@ -1,12 +1,21 @@
 import React, { useState, useEffect, useRef } from 'react';
 import api from '../services/api';
 import { useSocket } from '../services/SocketContext';
+import { useToast } from '../services/ToastContext';
 import './DMPanel.css';
 
 const DMPanel = () => {
     const [threads, setThreads] = useState([]);
     const [selectedThread, setSelectedThread] = useState(null);
     const [messages, setMessages] = useState([]);
+    const [aiMessages, setAiMessages] = useState([
+        {
+            id: 'ai-welcome',
+            sender_id: 'ai',
+            content: 'Hi, I am your cinema assistant. Ask me for movie suggestions, date night picks, or genre recommendations.',
+            createdAt: new Date().toISOString()
+        }
+    ]);
     const [newMessage, setNewMessage] = useState('');
     const [loading, setLoading] = useState(true);
     const [typingUsers, setTypingUsers] = useState({});
@@ -14,6 +23,7 @@ const DMPanel = () => {
     const typingTimeoutRef = useRef(null);
     const myId = localStorage.getItem('letswatch_user_id');
     const { socket, onlineUsers } = useSocket() || {};
+    const toast = useToast();
 
     // Fetch threads
     useEffect(() => {
@@ -196,6 +206,38 @@ const DMPanel = () => {
         }
     };
 
+    const handleBlockSelectedUser = async () => {
+        const userId = selectedThread?.partner?.id;
+        if (!userId || userId === 'ai') return;
+
+        try {
+            await api.post('/profile/blocks', { userId, reason: 'dm-safety' });
+            toast?.success('User blocked and removed from your chats.');
+            setThreads(prev => prev.filter(t => t.partner.id !== userId));
+            setSelectedThread(null);
+        } catch (error) {
+            console.error('Block from DM failed', error);
+            toast?.error(error.message || 'Could not block user');
+        }
+    };
+
+    const handleReportSelectedUser = async () => {
+        const userId = selectedThread?.partner?.id;
+        if (!userId || userId === 'ai') return;
+
+        try {
+            await api.post('/profile/reports', {
+                reportedUserId: userId,
+                category: 'harassment',
+                details: 'Submitted from DM panel'
+            });
+            toast?.success('Report submitted successfully.');
+        } catch (error) {
+            console.error('Report from DM failed', error);
+            toast?.error(error.message || 'Could not submit report');
+        }
+    };
+
     const isOnline = (userId) => onlineUsers?.includes(userId);
     const isPartnerTyping = selectedThread && typingUsers[selectedThread.partner.id];
 
@@ -291,6 +333,12 @@ const DMPanel = () => {
                                         isOnline(selectedThread.partner.id) ? 'Active now' : 'Offline'}
                                 </span>
                             </div>
+                            {selectedThread.partner.id !== 'ai' && (
+                                <div className="dm-chat-actions">
+                                    <button className="dm-chat-action-btn" onClick={handleReportSelectedUser}>Report</button>
+                                    <button className="dm-chat-action-btn danger" onClick={handleBlockSelectedUser}>Block</button>
+                                </div>
+                            )}
                         </div>
 
                         <div className="dm-messages">

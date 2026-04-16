@@ -6,6 +6,7 @@ import api from '../services/api';
 import { profanityFilter } from '../utils/profanity';
 import { EUROPE_DATA } from '../utils/europeData';
 import { GeminiService } from '../services/GeminiService';
+import { getDefaultServerUrl } from '../services/serverUrl';
 
 const GENRES = ["Action", "Sci-Fi", "Drama", "Comedy", "Horror", "Romance", "Thriller", "Anime"];
 const BLACKLIST = ["Gore", "Erotic", "Political", "Religious", "Jump Scares"];
@@ -23,7 +24,7 @@ const Onboarding = () => {
         username: '',
         email: '',
         password: '', // New password field for server auth
-        serverUrl: localStorage.getItem('letswatch_server_url') || 'http://localhost:3000', // Server address
+        serverUrl: localStorage.getItem('letswatch_server_url') || getDefaultServerUrl(), // Server address
         age: 18, // NEW
         preferredGender: 'female', // NEW
         ageMin: 18, // NEW

@@ -1,6 +1,8 @@
+import { getDefaultServerUrl } from './serverUrl';
+
 // Dynamic API base URL - reads from localStorage on every call
 const getBaseUrl = () => {
-  return localStorage.getItem('letswatch_server_url') || 'http://localhost:3000';
+  return localStorage.getItem('letswatch_server_url') || getDefaultServerUrl();
 };
 
 const api = {

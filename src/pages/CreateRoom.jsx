@@ -1,9 +1,22 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import { useToast } from '../services/ToastContext';
+import RoomCreationGuideModal from '../features/watchDate/components/RoomCreationGuideModal';
+import {
+    DEFAULT_BREAK_DURATION,
+    DEFAULT_BREAK_INTERVALS,
+    DEFAULT_MAX_USERS,
+    MOVIE_CATEGORIES
+} from '../features/watchDate/constants';
+import {
+    generateRoomId,
+    persistRoomCreationStats
+} from '../features/watchDate/roomUtils';
 import './CreateRoom.css';
 
 const CreateRoom = () => {
     const navigate = useNavigate();
+    const toast = useToast();
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
 
@@ -13,19 +26,34 @@ const CreateRoom = () => {
     const [movieName, setMovieName] = useState(''); // Extracted from path or manual
     const [sourceType, setSourceType] = useState('file'); // 'file' or 'screen'
     const [createdRoomId, setCreatedRoomId] = useState(null); // For extension instruction
-    const [movieCategory, setMovieCategory] = useState('Action');
+    const [movieCategory, setMovieCategory] = useState(MOVIE_CATEGORIES[0]);
     const [movieDuration, setMovieDuration] = useState('');
     const [isPrivate, setIsPrivate] = useState(false);
     const [password, setPassword] = useState('');
     const [enableBreaks, setEnableBreaks] = useState(false);
-    const [breakDuration, setBreakDuration] = useState('5'); // minutes
-    const [breakIntervals, setBreakIntervals] = useState('30'); // minutes
+    const [breakDuration, setBreakDuration] = useState(DEFAULT_BREAK_DURATION); // minutes
+    const [breakIntervals, setBreakIntervals] = useState(DEFAULT_BREAK_INTERVALS); // minutes
     const [responsibilityConfirmed, setResponsibilityConfirmed] = useState(false);
-    const [maxUsers, setMaxUsers] = useState(5);
+    const [maxUsers, setMaxUsers] = useState(DEFAULT_MAX_USERS);
+    const [extensionPath, setExtensionPath] = useState('extension');
 
     const handleBack = () => {
         navigate('/dashboard');
     };
+
+    useEffect(() => {
+        const loadExtensionPath = async () => {
+            if (!window.electronAPI?.getBundledExtensionPath) return;
+            try {
+                const bundledPath = await window.electronAPI.getBundledExtensionPath();
+                if (bundledPath) setExtensionPath(bundledPath);
+            } catch (error) {
+                console.warn('Failed to resolve bundled extension path', error);
+            }
+        };
+
+        loadExtensionPath();
+    }, []);
 
     const handleSelectFile = async () => {
         if (window.electronAPI) {
@@ -40,10 +68,10 @@ const CreateRoom = () => {
             } catch (err) {
                 console.error("File selection failed:", err);
                 setError("Failed to select file.");
+                toast?.error('Failed to select file.');
             }
         } else {
-            // Fallback for browser testing (not ideal but functional)
-            alert("Native file selection only works in Electron.");
+            toast?.warning('Native file selection only works in Electron.');
         }
     };
 
@@ -51,21 +79,6 @@ const CreateRoom = () => {
         e.preventDefault();
         setLoading(true);
         setError('');
-
-        const config = {
-            roomName,
-            sourceType,
-            moviePath: sourceType === 'file' ? moviePath : null,
-            movieName,
-            movieCategory,
-            movieDuration,
-            isPrivate,
-            password: isPrivate ? password : null,
-            breaks: enableBreaks ? {
-                duration: parseInt(breakDuration),
-                intervals: breakIntervals.split(',').map(n => parseInt(n.trim())).filter(n => !isNaN(n))
-            } : null
-        };
 
         if (!roomName.trim()) {
             setError('Room Name is required.');
@@ -98,21 +111,9 @@ const CreateRoom = () => {
         }
 
         try {
-            // Generate a random ID for the room (PeerJS ID)
-            const randomSuffix = Math.random().toString(36).substr(2, 6);
-            const sanitizedName = roomName.replace(/[^a-zA-Z0-9]/g, '-');
-            const newRoomId = `${sanitizedName}-${randomSuffix}`;
+            const newRoomId = generateRoomId(roomName);
 
-            // Save to History
-            const history = JSON.parse(localStorage.getItem('letswatch_history') || '[]');
-            history.unshift({ roomId: newRoomId, roomName: roomName, timestamp: new Date().toISOString() });
-            if (history.length > 10) history.pop();
-            localStorage.setItem('letswatch_history', JSON.stringify(history));
-
-            // Stats Update
-            const stats = JSON.parse(localStorage.getItem('letswatch_stats') || '{"roomsJoined": 0, "hoursWatched": 0}');
-            stats.roomsJoined += 1;
-            localStorage.setItem('letswatch_stats', JSON.stringify(stats));
+            persistRoomCreationStats(newRoomId, roomName);
 
             // If File: Navigate directly. If Screen: Show instructions.
             if (sourceType === 'file') {
@@ -131,74 +132,36 @@ const CreateRoom = () => {
 
         } catch (err) {
             setError('System error: ' + err.message);
+            toast?.error('Failed to create room.');
         } finally {
             setLoading(false);
+        }
+    };
+
+    const handleCopyRoomId = () => {
+        if (!createdRoomId) return;
+        navigator.clipboard.writeText(createdRoomId);
+        toast?.success('Room ID copied');
+    };
+
+    const handleOpenExtensionFolder = async () => {
+        if (!window.electronAPI?.openExtensionFolder) return;
+        const result = await window.electronAPI.openExtensionFolder();
+        if (!result?.success) {
+            toast?.error(`Failed to open extension folder: ${result?.error || 'Unknown error'}`);
         }
     };
 
     return (
         <div className="create-room-container fade-in">
             {createdRoomId && (
-                <div className="modal-overlay" style={{
-                    position: 'fixed', top: 0, left: 0, right: 0, bottom: 0,
-                    background: 'rgba(0,0,0,0.9)', zIndex: 2000,
-                    display: 'flex', alignItems: 'center', justifyContent: 'center'
-                }}>
-                    <div className="modal-content" style={{
-                        background: '#1a1a1a', padding: '30px', borderRadius: '20px',
-                        textAlign: 'center', border: '1px solid #333', maxWidth: '600px',
-                        maxHeight: '90vh', overflowY: 'auto'
-                    }}>
-                        <h2 style={{ color: '#ff6b6b', marginBottom: '10px' }}>🚀 Room Ready!</h2>
-                        <p style={{ color: '#ccc', marginBottom: '20px' }}>
-                            Your room <strong>{roomName}</strong> is created. Follow these steps to stream:
-                        </p>
-
-                        <div style={{ background: '#111', padding: '20px', borderRadius: '12px', marginBottom: '20px', textAlign: 'left' }}>
-                            <h3 style={{ margin: '0 0 10px 0', fontSize: '1rem', color: '#fff' }}>1. Open Extension</h3>
-                            <p style={{ color: '#888', fontSize: '0.9rem', margin: 0 }}>
-                                Go to the tab you want to share (e.g. Netflix, YouTube) and open the <strong>LetsWatch Side Panel</strong>.
-                            </p>
-                        </div>
-
-                        <div style={{ background: '#111', padding: '20px', borderRadius: '12px', marginBottom: '20px', textAlign: 'left' }}>
-                            <h3 style={{ margin: '0 0 10px 0', fontSize: '1rem', color: '#fff' }}>2. Enter Code</h3>
-                            <p style={{ color: '#888', fontSize: '0.9rem', marginBottom: '10px' }}>
-                                Paste this Room ID into the extension:
-                            </p>
-                            <div style={{
-                                display: 'flex', gap: '10px', alignItems: 'center',
-                                background: '#000', padding: '10px', borderRadius: '8px', border: '1px dashed #444'
-                            }}>
-                                <code style={{ flex: 1, fontSize: '1.2rem', color: '#ff8e53', fontFamily: 'monospace' }}>{createdRoomId}</code>
-                                <button onClick={() => {
-                                    navigator.clipboard.writeText(createdRoomId);
-                                    alert("Copied!");
-                                }} style={{
-                                    background: '#333', border: 'none', color: '#fff', padding: '8px 15px',
-                                    borderRadius: '6px', cursor: 'pointer', fontWeight: 'bold'
-                                }}>Copy</button>
-                            </div>
-                        </div>
-
-                        <details style={{ textAlign: 'left', marginBottom: '20px', background: 'rgba(255,255,255,0.05)', padding: '10px', borderRadius: '8px' }}>
-                            <summary style={{ cursor: 'pointer', color: '#aaa', fontWeight: 'bold' }}>⚠️ Extension Not Installed?</summary>
-                            <ol style={{ paddingLeft: '20px', marginTop: '10px', color: '#ccc', fontSize: '0.9rem', lineHeight: '1.5' }}>
-                                <li>Go to <code>chrome://extensions</code> in your browser.</li>
-                                <li>Enable <strong>Developer mode</strong> (top right).</li>
-                                <li>Click <strong>Load unpacked</strong>.</li>
-                                <li>Select folder: <code>c:\projects\letswatch\extension</code></li>
-                            </ol>
-                        </details>
-
-                        <button onClick={() => navigate('/dashboard')} style={{
-                            padding: '12px 30px', background: 'linear-gradient(135deg, #ff6b6b, #ff8e53)', border: 'none',
-                            color: '#fff', borderRadius: '10px', cursor: 'pointer', fontWeight: 'bold', fontSize: '1rem'
-                        }}>
-                            Done & Go to Dashboard
-                        </button>
-                    </div>
-                </div>
+                <RoomCreationGuideModal
+                    roomName={roomName}
+                    roomId={createdRoomId}
+                    extensionPath={extensionPath}
+                    onCopyRoomId={handleCopyRoomId}
+                    onOpenExtensionFolder={handleOpenExtensionFolder}
+                />
             )}
 
             <div className="back-button-container">
@@ -227,18 +190,17 @@ const CreateRoom = () => {
                     {/* Source Type Selection */}
                     <div className="form-group">
                         <label>Content Source <span className="required">*</span></label>
-                        <div className="radio-group" style={{ display: 'flex', gap: '20px', marginTop: '10px' }}>
-                            <label className="radio-label" style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
+                        <div className="radio-group">
+                            <label className="radio-label">
                                 <input
                                     type="radio"
                                     value="file"
                                     checked={sourceType === 'file'}
                                     onChange={() => setSourceType('file')}
-                                    style={{ marginRight: '8px' }}
                                 />
                                 Local Video File
                             </label>
-                            <label className="radio-label" style={{ display: 'flex', alignItems: 'center', cursor: 'pointer' }}>
+                            <label className="radio-label">
                                 <input
                                     type="radio"
                                     value="screen"
@@ -247,7 +209,6 @@ const CreateRoom = () => {
                                         setSourceType('screen');
                                         setMovieDuration('Live'); // Default for stream
                                     }}
-                                    style={{ marginRight: '8px' }}
                                 />
                                 Browser Stream / Screen Share
                             </label>
@@ -287,14 +248,9 @@ const CreateRoom = () => {
                                 onChange={(e) => setMovieCategory(e.target.value)}
                                 className="select-input"
                             >
-                                <option>Action</option>
-                                <option>Comedy</option>
-                                <option>Drama</option>
-                                <option>Horror</option>
-                                <option>Sci-Fi</option>
-                                <option>Romance</option>
-                                <option>Documentary</option>
-                                <option>Anime</option>
+                                {MOVIE_CATEGORIES.map((category) => (
+                                    <option key={category} value={category}>{category}</option>
+                                ))}
                             </select>
                         </div>
                         <div className="form-group half">
@@ -379,7 +335,7 @@ const CreateRoom = () => {
                                     value={breakIntervals}
                                     onChange={(e) => setBreakIntervals(e.target.value)}
                                 />
-                                <small style={{ color: '#666' }}>Breaks will occur at these timestamps.</small>
+                                <small className="field-hint">Breaks will occur at these timestamps.</small>
                             </div>
                         </div>
                     )}

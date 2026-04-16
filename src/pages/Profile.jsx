@@ -37,7 +37,7 @@ const Profile = () => {
     if (!profile) return <div className="panel-loading">Could not load profile</div>;
 
     const avatarUrl = profile.photos?.[0];
-    const prefs = profile.UserPreference;
+    const prefs = profile.UserPreferences;
     const moviePrefs = profile.MoviePreference;
 
     return (
@@ -72,6 +72,12 @@ const Profile = () => {
                         <div className="profile-detail-item">
                             <span className="detail-label">Location</span>
                             <span>{profile.location}</span>
+                        </div>
+                    )}
+                    {prefs?.relationship_type && (
+                        <div className="profile-detail-item">
+                            <span className="detail-label">Relationship Goal</span>
+                            <span style={{ textTransform: 'capitalize' }}>{prefs.relationship_type}</span>
                         </div>
                     )}
                 </div>
