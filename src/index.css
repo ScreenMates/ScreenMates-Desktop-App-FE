@@ -45,7 +45,7 @@
 html, body, #root {
   height: 100%;
   width: 100%;
-  overflow: hidden;
+  overflow-x: hidden;
 }
 
 body {
@@ -212,4 +212,13 @@ body {
 /* Input System */
 input, select, textarea {
   font-family: 'Inter', sans-serif;
+}
+
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+a:focus-visible {
+  outline: 2px solid #ff8e53;
+  outline-offset: 2px;
 }

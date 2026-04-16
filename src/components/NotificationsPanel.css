@@ -126,6 +126,15 @@
   background: rgba(255, 107, 107, 0.3);
 }
 
+.notif-btn.neutral {
+  background: rgba(148, 163, 184, 0.16);
+  color: var(--text-secondary);
+}
+
+.notif-btn.neutral:hover {
+  background: rgba(148, 163, 184, 0.28);
+}
+
 .status-pill {
   padding: 4px 12px;
   border-radius: var(--radius-full);
@@ -148,4 +157,21 @@
 .status-pill.rejected {
   background: rgba(255, 107, 107, 0.15);
   color: var(--error);
+}
+
+.status-pill.accepted {
+  background: rgba(81, 207, 102, 0.15);
+  color: var(--success);
+}
+
+@media (max-width: 768px) {
+  .notif-item {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  .notif-actions {
+    margin-left: 54px;
+    width: 100%;
+  }
 }

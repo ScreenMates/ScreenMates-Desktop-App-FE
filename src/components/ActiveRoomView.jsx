@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
 import api from '../services/api';
+import { useToast } from '../services/ToastContext';
 import './ActiveRoomView.css';
 
 const ActiveRoomView = ({ roomData, onBack }) => {
@@ -11,6 +12,7 @@ const ActiveRoomView = ({ roomData, onBack }) => {
     const [dismissedFriends, setDismissedFriends] = useState([]);
     const messagesEndRef = useRef(null);
     const myId = localStorage.getItem('letswatch_user_id'); // Assuming saved on login
+    const toast = useToast();
 
     // 1. Countdown Logic
     useEffect(() => {
@@ -70,11 +72,12 @@ const ActiveRoomView = ({ roomData, onBack }) => {
 
     const handleAddFriend = async (userId) => {
         try {
-            await api.post(`/profile/friends/add`, { friendId: userId }); // Assuming endpoint
-            alert("Friend request sent!");
+            const response = await api.post('/profile/friends/add', { friendId: userId });
+            toast?.success(response?.message || 'Friend request sent');
             setDismissedFriends([...dismissedFriends, userId]); // Dismiss from view
         } catch (error) {
             console.error("Add friend failed", error);
+            toast?.error(error.message || 'Could not send friend request');
         }
     };
 

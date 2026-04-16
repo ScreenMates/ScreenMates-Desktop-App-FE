@@ -3,12 +3,13 @@ import { useNavigate } from 'react-router-dom';
 import { useToast } from '../services/ToastContext';
 import { useSocket } from '../services/SocketContext';
 import api from '../services/api';
+import { getDefaultServerUrl } from '../services/serverUrl';
 import './Login.css';
 
 const Login = () => {
     const [email, setEmail] = useState('');
     const [password, setPassword] = useState('');
-    const [serverUrl, setServerUrl] = useState(localStorage.getItem('letswatch_server_url') || 'http://localhost:3000');
+    const [serverUrl, setServerUrl] = useState(localStorage.getItem('letswatch_server_url') || getDefaultServerUrl());
     const [loading, setLoading] = useState(false);
     const navigate = useNavigate();
     const toast = useToast();
