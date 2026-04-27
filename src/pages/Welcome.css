@@ -1,0 +1,101 @@
+.welcome-gate {
+    background: radial-gradient(circle at center, #1a1a2e 0%, #000 100%);
+}
+
+.welcome-card {
+    text-align: center;
+    max-width: 600px;
+    min-height: auto;
+    padding: 5rem 3rem;
+}
+
+.welcome-logo-hero {
+    margin-bottom: 2rem;
+}
+
+.hero-emoji {
+    font-size: 5rem;
+    display: block;
+    margin-bottom: 1rem;
+    filter: drop-shadow(0 0 20px rgba(138, 43, 226, 0.4));
+}
+
+.hero-brand {
+    font-size: 3.5rem;
+    font-weight: 800;
+    margin: 0;
+    background: linear-gradient(135deg, #fff 0%, #8a2be2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    letter-spacing: -2px;
+}
+
+.hero-tagline {
+    font-size: 1.2rem;
+    color: #8a2be2;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-top: 5px;
+}
+
+.welcome-intro-text {
+    color: #888;
+    line-height: 1.6;
+    margin-bottom: 3rem;
+    font-size: 1.1rem;
+}
+
+.welcome-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.welcome-btn {
+    width: 100%;
+    padding: 18px !important;
+}
+
+.welcome-btn-outline {
+    background: rgba(255, 255, 255, 0.03) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    width: 100%;
+    padding: 18px !important;
+}
+
+.welcome-btn-outline:hover {
+    background: rgba(255, 255, 255, 0.08) !important;
+    border-color: #8a2be2 !important;
+}
+
+.welcome-footer {
+    margin-top: 4rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+    padding-top: 2rem;
+    font-size: 0.8rem;
+    color: #444;
+}
+
+.app-version {
+    margin-top: 10px;
+    font-family: monospace;
+    letter-spacing: 1px;
+}
+
+.welcome-exit-minimal {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: transparent;
+    border: none;
+    color: #333;
+    cursor: pointer;
+    font-size: 1.2rem;
+    transition: all 0.3s;
+}
+
+.welcome-exit-minimal:hover {
+    color: #ff4d4d;
+    transform: rotate(90deg);
+}

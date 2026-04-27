@@ -1,0 +1,207 @@
+.browse-container {
+    padding: 2rem;
+    height: 100%;
+    overflow-y: auto;
+    color: white;
+}
+
+.browse-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 3rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    padding-bottom: 1.5rem;
+}
+
+.header-text h1 {
+    font-size: 2.5rem;
+    margin: 0;
+    font-weight: 700;
+    background: linear-gradient(135deg, #fff 0%, #8a2be2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.header-text p {
+    margin: 5px 0 0 0;
+    color: #666;
+    font-size: 1.1rem;
+}
+
+.premium-refresh {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(138, 43, 226, 0.3);
+    padding: 10px 25px;
+    border-radius: 50px;
+    color: #8a2be2;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.premium-refresh:hover:not(:disabled) {
+    background: #8a2be2;
+    color: white;
+    box-shadow: 0 0 20px rgba(138, 43, 226, 0.3);
+}
+
+/* Hero Empty State */
+.empty-state-hero {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 100px 20px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.01);
+    border-radius: 40px;
+    border: 1px dashed rgba(255, 255, 255, 0.05);
+}
+
+.hero-icon {
+    font-size: 5rem;
+    margin-bottom: 20px;
+    opacity: 0.5;
+    animation: pulse 2s infinite alternate;
+}
+
+.empty-state-hero h2 {
+    font-size: 2rem;
+    margin: 0 0 10px 0;
+    color: #eee;
+}
+
+.empty-state-hero p {
+    max-width: 500px;
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.hero-actions {
+    display: flex;
+    gap: 15px;
+}
+
+.hero-create-btn {
+    background: #8a2be2;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 50px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.hero-refresh-btn {
+    background: transparent;
+    border: 1px solid #333;
+    padding: 15px 35px;
+    border-radius: 50px;
+    color: #888;
+    cursor: pointer;
+    transition: all 0.3s;
+}
+
+.hero-create-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(138, 43, 226, 0.4);
+}
+
+/* Premium Cards */
+.rooms-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.room-card-premium {
+    background: #151520;
+    border-radius: 24px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    transition: all 0.3s;
+}
+
+.room-visual {
+    height: 180px;
+    background: linear-gradient(135deg, #1a1a2e 0%, #0a0a12 100%);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.room-status-badge {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: #ff4d4d;
+    color: white;
+    font-size: 0.75rem;
+    font-weight: 900;
+    padding: 4px 12px;
+    border-radius: 50px;
+    letter-spacing: 1px;
+}
+
+.room-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.6);
+    opacity: 0;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(5px);
+}
+
+.room-card-premium:hover .room-overlay {
+    opacity: 1;
+}
+
+.join-btn-premium {
+    background: white;
+    color: black;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 50px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.room-content {
+    padding: 20px;
+}
+
+.room-content h3 {
+    margin: 0 0 10px 0;
+    font-size: 1.25rem;
+}
+
+.room-meta {
+    display: flex;
+    gap: 10px;
+}
+
+.host-pill, .mode-pill {
+    font-size: 0.8rem;
+    padding: 4px 12px;
+    border-radius: 50px;
+    background: rgba(255, 255, 255, 0.05);
+    color: #888;
+}
+
+.mode-pill {
+    border: 1px solid rgba(138, 43, 226, 0.3);
+    color: #8a2be2;
+}
+
+@keyframes pulse {
+    from { transform: scale(1); opacity: 0.5; }
+    to { transform: scale(1.1); opacity: 0.8; }
+}

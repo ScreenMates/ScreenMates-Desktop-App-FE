@@ -1,0 +1,141 @@
+.dashboard-container {
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    flex-direction: column;
+    background: #0a0a12;
+    color: white;
+    overflow: hidden;
+    font-family: 'Outfit', sans-serif;
+}
+
+/* Header */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2.5rem;
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+}
+
+.header-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.app-logo-small {
+    font-size: 2rem;
+    filter: drop-shadow(0 0 10px rgba(138, 43, 226, 0.5));
+}
+
+.user-welcome span {
+    font-size: 0.8rem;
+    color: #666;
+    display: block;
+}
+
+.user-welcome h2 {
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: color 0.3s;
+}
+
+.user-welcome h2:hover {
+    color: #8a2be2;
+}
+
+.header-right {
+    display: flex;
+    gap: 12px;
+}
+
+.header-action-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.02);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 1.1rem;
+}
+
+.header-action-btn:hover {
+    background: rgba(255, 255, 255, 0.08);
+    transform: translateY(-2px);
+}
+
+.header-action-btn.exit:hover {
+    background: #ff4d4d;
+    border-color: #ff4d4d;
+}
+
+/* Content Area */
+.tab-content-area {
+    flex: 1;
+    overflow-y: auto;
+    position: relative;
+    padding-bottom: 80px; /* Room for bottom nav */
+}
+
+/* Bottom Nav - Premium Style */
+.bottom-nav {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 10px;
+    background: rgba(20, 20, 35, 0.8);
+    backdrop-filter: blur(30px);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 25px;
+    padding: 8px;
+    z-index: 100;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+}
+
+.nav-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 60px;
+    border: none;
+    background: transparent;
+    color: #666;
+    cursor: pointer;
+    transition: all 0.3s;
+    border-radius: 18px;
+    gap: 4px;
+}
+
+.nav-item span {
+    font-size: 0.7rem;
+    font-weight: 600;
+}
+
+.nav-item:hover {
+    color: #eee;
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.nav-item.active {
+    color: white;
+    background: #8a2be2;
+    box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
+}
+
+.nav-item.active span {
+    color: white;
+}

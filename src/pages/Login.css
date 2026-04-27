@@ -1,0 +1,56 @@
+/* Reusing premium styles from Onboarding.css logic via classes */
+
+.login-form-premium {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.login-error-msg {
+    color: #ff4d4d;
+    font-size: 0.9rem;
+    text-align: center;
+    background: rgba(255, 77, 77, 0.1);
+    padding: 10px;
+    border-radius: 12px;
+    border: 1px solid rgba(255, 77, 77, 0.2);
+}
+
+.login-switch-footer {
+    margin-top: 30px;
+    text-align: center;
+    color: #888;
+}
+
+.login-switch-footer span {
+    color: #8a2be2;
+    cursor: pointer;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+.app-exit-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: rgba(0, 0, 0, 0.2);
+    color: #666;
+    cursor: pointer;
+    transition: all 0.3s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+}
+
+.app-exit-btn:hover {
+    background: #ff4d4d;
+    color: white;
+    border-color: #ff4d4d;
+    transform: rotate(90deg);
+}
